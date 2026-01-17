@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 15% 8%; /* Deep space navy */
+    --foreground: 180 22% 95%; /* Light cyan text */
+    --card: 230 15% 12%; /* Darker space navy for cards */
+    --card-foreground: 180 22% 95%; /* Light cyan for card text */
+    --popover: 230 15% 12%;
+    --popover-foreground: 180 22% 95%;
+    --primary: 75 71% 56%; /* Rick's portal green #88e23b */
+    --primary-foreground: 230 15% 8%; /* Dark text on green */
+    --secondary: 56 71% 71%; /* Morty's yellow #ebe480 */
+    --secondary-foreground: 230 15% 8%;
+    --muted: 230 15% 15%; /* Muted space navy */
+    --muted-foreground: 180 22% 65%;
+    --accent: 119 29% 52%; /* Forest green #60a85f */
+    --accent-foreground: 180 22% 95%;
+    --destructive: 0 84.2% 60.2%; /* Keep red for dead status */
+    --destructive-foreground: 0 0% 98%;
+    --border: 230 15% 20%; /* Space navy border */
+    --input: 230 15% 18%;
+    --ring: 75 71% 56%; /* Rick green focus ring */
+    --radius: 0.5rem;
+    /* Rick and Morty themed chart colors */
+    --chart-1: 75 71% 56%; /* Rick green */
+    --chart-2: 56 71% 71%; /* Morty yellow */
+    --chart-3: 119 29% 52%; /* Forest green */
+    --chart-4: 180 22% 65%; /* Portal blue-gray */
+    --chart-5: 64 38% 32%; /* Dark olive */
+    --sidebar-background: 230 15% 10%;
+    --sidebar-foreground: 180 22% 85%;
+    --sidebar-primary: 75 71% 56%;
+    --sidebar-primary-foreground: 230 15% 8%;
+    --sidebar-accent: 56 71% 71%;
+    --sidebar-accent-foreground: 230 15% 8%;
+    --sidebar-border: 230 15% 20%;
+    --sidebar-ring: 75 71% 56%;
+    /* Custom Rick and Morty colors */
+    --rick-green: 75 71% 56%; /* #88e23b */
+    --morty-yellow: 56 71% 71%; /* #ebe480 */
+    --portal-blue: 180 22% 73%; /* #a6cccc */
+    --forest-green: 119 29% 52%; /* #60a85f */
+    --dark-olive: 64 38% 32%; /* #6b7132 */
+    /* Space theme colors */
+    --space-navy: 230 15% 8%;
+    --nebula-purple: 270 30% 15%;
+    --cosmic-blue: 220 40% 20%;
+    --starlight: 180 22% 95%;
+  }
+
+  .dark {
+    --background: 230 20% 4%; /* Deep space black */
+    --foreground: 180 22% 95%; /* Bright starlight */
+    --card: 230 20% 7%; /* Space card background */
+    --card-foreground: 180 22% 95%;
+    --popover: 230 20% 7%;
+    --popover-foreground: 180 22% 95%;
+    --primary: 75 71% 60%; /* Brighter Rick green for dark */
+    --primary-foreground: 230 20% 4%;
+    --secondary: 56 71% 75%; /* Brighter Morty yellow */
+    --secondary-foreground: 230 20% 4%;
+    --muted: 230 20% 10%;
+    --muted-foreground: 180 22% 70%;
+    --accent: 119 29% 55%; /* Brighter forest green */
+    --accent-foreground: 180 22% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 230 20% 15%;
+    --input: 230 20% 12%;
+    --ring: 75 71% 60%;
+    --chart-1: 75 71% 60%; /* Rick green */
+    --chart-2: 56 71% 75%; /* Brighter Morty yellow for dark */
+    --chart-3: 119 29% 55%; /* Forest green */
+    --chart-4: 180 22% 65%; /* Portal blue */
+    --chart-5: 64 38% 35%; /* Olive */
+    --sidebar-background: 230 20% 6%;
+    --sidebar-foreground: 180 22% 90%;
+    --sidebar-primary: 75 71% 60%;
+    --sidebar-primary-foreground: 230 20% 4%;
+    --sidebar-accent: 56 71% 75%;
+    --sidebar-accent-foreground: 230 20% 4%;
+    --sidebar-border: 230 20% 15%;
+    --sidebar-ring: 75 71% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Rick and Morty themed components */
+  .status-alive {
+    @apply bg-green-500 text-green-50 border-green-600;
+    background-color: hsl(var(--rick-green));
+    color: hsl(var(--space-navy));
+  }
+  
+  .status-dead {
+    @apply bg-destructive text-destructive-foreground;
+  }
+  
+  .status-unknown {
+    @apply text-muted-foreground;
+    background-color: hsl(var(--portal-blue));
+    color: hsl(var(--space-navy));
+  }
+  
+  .rick-green {
+    background-color: hsl(var(--rick-green));
+    color: hsl(var(--space-navy));
+  }
+  
+  .morty-yellow {
+    background-color: hsl(var(--morty-yellow));
+    color: hsl(var(--space-navy));
+  }
+  
+  .space-background {
+    background: radial-gradient(ellipse at center, 
+      hsl(var(--space-navy)) 0%, 
+      hsl(var(--nebula-purple)) 25%, 
+      hsl(var(--cosmic-blue)) 50%, 
+      hsl(var(--space-navy)) 100%
+    );
+    position: relative;
+  }
+  
+  .space-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, white, transparent),
+      radial-gradient(2px 2px at 40px 70px, white, transparent),
+      radial-gradient(1px 1px at 90px 40px, white, transparent),
+      radial-gradient(1px 1px at 130px 80px, white, transparent),
+      radial-gradient(2px 2px at 160px 30px, white, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  
+  .portal-effect {
+    background: linear-gradient(45deg, 
+      hsl(var(--rick-green)), 
+      hsl(var(--portal-blue)), 
+      hsl(var(--morty-yellow))
+    );
+    background-size: 200% 200%;
+    animation: portal-shimmer 3s ease-in-out infinite;
+  }
+  
+  .nebula-glow {
+    box-shadow: 
+      0 0 20px hsl(var(--rick-green) / 0.3),
+      0 0 40px hsl(var(--portal-blue) / 0.2),
+      0 0 60px hsl(var(--morty-yellow) / 0.1);
+  }
+  
+  @keyframes portal-shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  @keyframes floating-stars {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(180deg); }
+  }
+}
